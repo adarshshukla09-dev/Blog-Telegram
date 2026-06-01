@@ -5,7 +5,6 @@ console.log("Key loaded:", !!process.env.OPENROUTER_API_KEY);
 
 export const llm = new ChatOpenAI({
   model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  temperature: 0.9,
   apiKey: process.env.OPENROUTER_API_KEY, // LangChain standard property
   configuration: {
     baseURL: "https://openrouter.ai/api/v1",
