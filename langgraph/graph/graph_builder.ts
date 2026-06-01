@@ -1,18 +1,19 @@
-import { END, START, StateGraph } from "@langchain/langgraph";
-import { BlogState } from "../state/blog_state";
-import { BlogNodes } from "../nodes/blog_nodes";
 import "dotenv/config";
+import { END, START, StateGraph } from "@langchain/langgraph";
+import GraphState from "../state/blog_state";
+import { blogContentNode, createTitle, deliverBlogNode, validateAndExtractNode } from "../nodes/blog_nodes";
 
+export const workflow = new StateGraph(GraphState)
+.addNode("validateAndExtractNode", validateAndExtractNode,)
+.addNode("createTitle", createTitle)
+.addNode("ContentNode", blogContentNode)
+.addNode("deliver", deliverBlogNode)
 
+.addEdge(START, "validateAndExtractNode")
+.addEdge("validateAndExtractNode", "createTitle")
+.addEdge("createTitle", "ContentNode")
+.addEdge("ContentNode", "deliver")
+.addEdge("deliver", END);
 
-const workflow = new StateGraph(BlogState)
-.addNode("generateTitle", BlogNodes.generateTitle)
-.addNode("generateContent", BlogNodes.generateContent)
+ 
 
-.addEdge(START,"generateTitle")
-.addEdge("generateTitle","generateContent")
-.addEdge("generateContent",END);
-
-
-const blogApp = workflow.compile();
-export default blogApp

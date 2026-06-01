@@ -1,12 +1,25 @@
-import { StateSchema, MessagesValue, type GraphNode, StateGraph, START, END, Annotation } from "@langchain/langgraph";
-import * as z from "zod";
+import { Annotation } from "@langchain/langgraph";
 import "dotenv/config";
 
-type Blog ={
-    title: string;
-    content: string;
+export type Blog_Post = {
+  title: string;
+  content: string;
+  videoUrl: string;
 }
-export  const BlogState = Annotation.Root({
-  topic: Annotation<string>,
-  Blog:Annotation<Blog>,
+
+export type Video = {
+  videoUrl: string; // ✨ Changed from videoURL to videoUrl
+  title: string;
+  description: string;
+  chatId: string;
+  transcript: string;
+}
+
+const GraphState = Annotation.Root({
+  video: Annotation<Video>(),
+  chatId: Annotation<string>(),
+  blogPost: Annotation<Blog_Post>(),
+  error: Annotation<string>(), // Type it explicitly as a string
 });
+
+export default GraphState;
