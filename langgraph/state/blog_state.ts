@@ -5,6 +5,7 @@ export type Blog_Post = {
   title: string;
   content: string;
   videoUrl: string;
+  titleOptions:string[];
 }
 
 export type Video = {
